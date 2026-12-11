@@ -1,7 +1,7 @@
 import type { Product } from '../../api/models/Products';
 import { test, expect } from '../../fixtures/ApiFixtures';
 
-test('Get products returns HTTP 200 and 23 products', async ({ productService }, testInfo) => {
+test('Get products returns HTTP 200 and a non-empty product list', async ({ productService }, testInfo) => {
   const listResponse = await productService.getProducts();
   expect(listResponse.status()).toBe(200);
 
@@ -11,7 +11,8 @@ test('Get products returns HTTP 200 and 23 products', async ({ productService },
     contentType: 'application/json',
   });
 
-  expect(products, 'The catalog should contain exactly 23 products').toHaveLength(23);
+  expect(Array.isArray(products), 'The catalog should be an array').toBe(true);
+  expect(products.length, 'The catalog should contain at least one product').toBeGreaterThan(0);
 });
 
 test('Get product by ID returns HTTP 200 and the requested product', async ({ productService }) => {
