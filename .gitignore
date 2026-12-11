@@ -10,3 +10,6 @@ node_modules/
 # Allure
 /allure-results/
 /allure-report/
+
+# Local environment settings and credentials
+/config/env/.env.*

@@ -18,7 +18,14 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      env:
+        USERNAME: ${{ secrets.TEST_USERNAME }}
+        PASSWORD: ${{ secrets.TEST_PASSWORD }}
+      run: |
+        if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
+          unset USERNAME PASSWORD
+        fi
+        npx playwright test
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:

@@ -31,6 +31,10 @@ npx playwright test tests/ui/LoginTest.spec.ts
 
 Add `--headed` to watch the test in Chromium.
 
+In GitHub Actions, add a test account as repository secrets named
+`TEST_USERNAME` and `TEST_PASSWORD`. The workflow passes these to the login
+test. The login test is skipped in CI when the credentials are unavailable.
+
 Run all API tests:
 
 ```sh
