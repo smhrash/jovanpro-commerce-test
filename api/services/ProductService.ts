@@ -15,14 +15,7 @@ export class ProductService {
     return this.apiClient.get(url);
   }
   
-  async createProduct(productData: any): Promise<APIResponse> {
-    return this.apiClient.post(this.productsEndpoint, productData);
-  }
-
-  async updateProduct(productId: string, productData: any): Promise<APIResponse> {
-    const url = `${this.productsEndpoint}/${productId}`;
-    return this.apiClient.put(url, productData);
-  }
+  
 }
 
 

@@ -3,11 +3,13 @@ import { ApiClient } from '../api/clients/ApiClient';
 import {HealthService} from '../api/services/HealthService';
 import { ProductService } from '../api/services/ProductService';
 import { Env } from '../utils/Env';
+import { ProductAdminService } from '../api/services/ProductAdminService';
 
 type ApiFixtures = {
   apiClient: ApiClient;
   healthService: HealthService;
   productService: ProductService;
+  productAdminService: ProductAdminService;
 };
 
 export const test = base.extend<ApiFixtures>({
@@ -24,11 +26,16 @@ export const test = base.extend<ApiFixtures>({
   healthService: async ({ apiClient }, use) => {
     const healthService = new HealthService(apiClient);
     await use(healthService);
-  } ,
+  },
   productService: async ({ apiClient }, use) => {
     const productService = new ProductService(apiClient);
     await use(productService);
+  },
+  productAdminService: async ({ apiClient }, use) => {
+    const productAdminService = new ProductAdminService(apiClient);
+    await use(productAdminService);
   }
+
 });
 
 export { expect };    

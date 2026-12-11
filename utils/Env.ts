@@ -2,7 +2,7 @@ import * as dotenv from 'dotenv';
 import * as path from 'path';
 
 const ENV_Name = process.env.NODE_ENV || 'prod'; 
-const envFile = path.resolve(process.cwd(), `config/env.${ENV_Name}`);
+const envFile = path.resolve(process.cwd(), 'config', 'env', `.env.${ENV_Name}`);
 
 dotenv.config({ path: envFile});
 
